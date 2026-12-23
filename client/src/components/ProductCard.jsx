@@ -1,0 +1,5 @@
+import { ArrowUpRight, Plus, Star } from 'lucide-react';
+
+export default function ProductCard({ product, onAdd, added }) {
+  return <article className="product-card"><div className="product-image-wrap"><img className="product-image" src={product.thumbnail} alt={product.title} loading="lazy"/><span className="image-tag">{product.category}</span><button className={`quick-add ${added ? 'is-added' : ''}`} onClick={() => onAdd(product)} aria-label={`Add ${product.title} to bag`}><Plus size={19}/></button></div><div className="product-meta"><div><h3>{product.title}</h3><p>{product.brand || 'Forma essentials'}</p></div><span className="price">${product.price.toFixed(2)}</span></div><div className="card-bottom"><span className="rating"><Star size={12} fill="currentColor"/> {product.rating?.toFixed(1) || '4.8'} <span className="rating-count">· customer favorite</span></span><button onClick={() => onAdd(product)} className="text-add">{added ? 'Added' : 'Add to bag'} <ArrowUpRight size={14}/></button></div></article>;
+}
